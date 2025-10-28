@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Arduino C++ · App Inventor · GitHub — Página de referencia</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#94a3b8;--accent:#06b6d4;--glass:rgba(255,255,255,0.03)}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,#071129 0%, #031025 100%);color:#e6eef6;padding:28px}
+    .wrap{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+    header h1{font-size:20px;margin:0}
+    header p{margin:0;color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:18px;box-shadow:0 6px 20px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .card h2{margin:0 0 8px 0;font-size:16px}
+    .card p{margin:0 0 12px 0;color:var(--muted);font-size:14px}
+    pre{background:var(--card);padding:12px;border-radius:8px;overflow:auto;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;font-size:13px;color:#e6eef6}
+    .meta{display:flex;gap:8px;align-items:center;margin-top:10px}
+    .btn{background:var(--accent);color:#042022;border:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:600}
+    .link{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;color:var(--muted);text-decoration:none}
+    footer{margin-top:22px;color:var(--muted);font-size:13px;text-align:center}
+    .row{display:flex;gap:8px;flex-wrap:wrap}
+    .small{font-size:12px;color:var(--muted)}
+    /* responsive code header */
+    .code-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .copy-btn{background:transparent;border:1px dashed rgba(255,255,255,0.04);padding:6px;border-radius:8px;color:var(--muted);cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;">AI</div>
+      <div>
+        <h1>Recursos: Arduino C++, App Inventor y GitHub</h1>
+        <p>Ejemplos, atajos y enlaces útiles para empezar a programar y publicar tus proyectos.</p>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Arduino C++ -->
+      <section class="card" id="arduino">
+        <h2>Arduino (C++)</h2>
+        <p>Ejemplo mínimo: parpadeo de un LED. Código listo para pegar en el IDE de Arduino (o en PlatformIO).</p>
+        <div class="code-head">
+          <span class="small">blink.ino — C++</span>
+          <button class="copy-btn" data-target="arduino-code">Copiar</button>
+        </div>
+        <pre id="arduino-code">// Blink: enciende y apaga el LED integrado
+
+const int LED_PIN = 13; // en la mayoría de placas Arduino
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED_PIN, HIGH); // enciende
+  delay(1000);                 // espera 1 s
+  digitalWrite(LED_PIN, LOW);  // apaga
+  delay(1000);                 // espera 1 s
+}
+</pre>
+        <div class="meta">
+          <a class="link" href="#">Más recursos</a>
+          <button class="btn" onclick="downloadText('blink.ino', document.getElementById('arduino-code').innerText)">Descargar .ino</button>
+        </div>
+      </section>
+
+      <!-- App Inventor -->
+      <section class="card" id="appinventor">
+        <h2>App Inventor</h2>
+        <p>App Inventor es una herramienta visual para crear apps Android mediante bloques (no se escribe C++). Aquí tienes una guía rápida y un ejemplo de lógica.</p>
+
+        <div class="code-head">
+          <span class="small">Pseudo-bloques — Lógica</span>
+          <button class="copy-btn" data-target="ai-code">Copiar</button>
+        </div>
+        <pre id="ai-code">// Pseudocódigo de App Inventor: botón que muestra texto
+
+When Button1.Click
+  call Label1.SetText to "¡Hola desde App Inventor!"
+  call Notifier1.ShowMessageDialog with "Hecho"
+</pre>
+        <p class="small">Consejo: usa el emulador o descarga la app MIT AI2 Companion para probar en tu dispositivo.</p>
+        <div class="meta row">
+          <a class="link" href="#">Tutorial oficial</a>
+          <button class="btn" onclick="alert('Sugerencia: abre el editor de App Inventor en https://appinventor.mit.edu')">Abrir guía</button>
+        </div>
+      </section>
+
+      <!-- GitHub -->
+      <section class="card" id="github">
+        <h2>GitHub</h2>
+        <p>Control de versiones y alojamiento para tu código. Pequeño recordatorio de comandos git útiles.</p>
+
+        <div class="code-head">
+          <span class="small">Snippet — Git</span>
+          <button class="copy-btn" data-target="git-code">Copiar</button>
+        </div>
+        <pre id="git-code"># Inicializar repositorio local
+git init
+git add .
+git commit -m "Proyecto inicial"
+# Conectar y subir a GitHub
+git remote add origin https://github.com/usuario/mi-proyecto.git
+git push -u origin main
+</pre>
+        <div class="meta">
+          <a class="link" href="#">Ir a GitHub</a>
+          <button class="btn" onclick="downloadText('git-commands.txt', document.getElementById('git-code').innerText)">Descargar</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>Hecho con ❤️ — copia, modifica y usa estos fragmentos en tus proyectos.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Copiar al portapapeles
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        const text = document.getElementById(targetId).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = '¡Copiado!';
+          setTimeout(() => btn.textContent = 'Copiar', 1300);
+        }).catch(()=> alert('Error al copiar.'));
+      });
+    });
+
+    // Función para descargar un archivo de texto
+    function downloadText(filename, text){
+      const blob = new Blob([text], {type: 'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+      setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 500);
+    }
+  </script>
+</body>
+</html>
